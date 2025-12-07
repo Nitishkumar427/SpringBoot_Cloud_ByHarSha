@@ -102,5 +102,20 @@ public class UserController {
 
 		return existing;  // Updated user instance.
 	}
+	
+	
+	@RequestMapping(value="/delete/{uid}",method = RequestMethod.DELETE)
+	public String deleteUser(@PathVariable int uid)
+	{
+		User existing = usr.stream()
+		  .filter(u -> u.getUid() == uid)
+		  .findFirst()
+		  .orElseThrow(() -> new RuntimeException("User not Found With uid: " + uid));
+		
+		usr.remove(existing);
+		return "User Deleted With Id:: " +uid;
+		
+		
+	}
 
 }
